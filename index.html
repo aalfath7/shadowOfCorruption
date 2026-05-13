@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shadow Of Corruption</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="game">
+      <div class="ui">
+        <div>WASD / Arrow: Gerak</div>
+        <div id="status">Jelajahi kantor dengan hati-hati</div>
+      </div>
+
+      <div id="evidence-panel" class="evidence-panel hidden">
+        <div class="panel-title">Bukti Ditemukan</div>
+        <div id="evidence-title" class="panel-evidence-title">-</div>
+        <div id="evidence-description" class="panel-description">-</div>
+        <div class="evidence-actions">
+          <button id="evidence-accept" class="btn btn-accept">Ambil</button>
+          <button id="evidence-ignore" class="btn btn-ignore">Biarkan</button>
+        </div>
+      </div>
+
+      <div id="main-menu">
+        <div class="menu-box">
+          <h1>Shadow Of Corruption</h1>
+          <p class="menu-subtitle">
+            Selundupkan bukti korupsi tanpa tertangkap
+          </p>
+
+          <button id="start-btn" class="menu-btn">Mulai Game</button>
+
+          <button id="quit-btn" class="menu-btn secondary">Quit</button>
+
+          <div class="menu-footer">WASD / Arrow Keys</div>
+        </div>
+      </div>
+
+      <div id="story-screen" class="story-screen hidden">
+        <div class="story-box">
+          <div class="story-header">
+            <img
+              id="story-avatar"
+              class="story-avatar"
+              src="images/avatar/detektif-front-1.png"
+            />
+
+            <div>
+              <div class="story-title">
+                SHADOW OF<br />
+                CORRUPTION
+              </div>
+
+              <div class="story-subtitle">Investigasi Rahasia</div>
+            </div>
+          </div>
+
+          <div id="story-text" class="story-text"></div>
+
+          <div class="story-actions">
+            <button id="story-next-btn" class="menu-btn">Lanjut</button>
+
+            <button id="story-skip-btn" class="menu-btn secondary">Skip</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="world">
+        <div id="floor"></div>
+      </div>
+
+      <div id="vision"></div>
+
+      <div id="player">
+        <div class="shadow"></div>
+        <div id="player-sprite" class="player-sprite front step-1"></div>
+      </div>
+    </div>
+
+    <div id="health-ui" class="health-ui">
+      <div class="health-top">
+        <span>HEALTH</span>
+        <span id="health-text">100 / 100</span>
+      </div>
+
+      <div class="health-bar">
+        <div id="health-fill" class="health-fill"></div>
+      </div>
+    </div>
+
+    <div id="inventory-ui" class="inventory-ui">
+      <div class="inventory-header">
+        <span>Bukti Dibawa</span>
+        <span id="inventory-count">0 / 5</span>
+      </div>
+
+      <div id="inventory-list" class="inventory-list"></div>
+    </div>
+
+    <div id="enemy-popup" class="enemy-popup hidden">
+      <div id="enemy-popup-name" class="enemy-popup-name">Preman</div>
+
+      <div id="enemy-popup-desc" class="enemy-popup-desc">
+        Musuh menyerangmu!
+      </div>
+    </div>
+
+    <div id="result-screen" class="result-screen hidden">
+      <div class="result-box">
+        <h1 id="result-title">MISSION COMPLETE</h1>
+
+        <p id="result-description"></p>
+
+        <div class="result-actions">
+          <button id="restart-btn" class="menu-btn">Mulai Lagi</button>
+
+          <button id="quit-game-btn" class="menu-btn secondary">Quit</button>
+
+          <button id="back-menu-btn" class="menu-btn secondary hidden">
+            Cari Bukti Lain
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <audio id="bgm" loop>
+      <source src="audio/tense.mp3" type="audio/mpeg" />
+    </audio>
+
+    <div id="inventory-popup" class="inventory-popup hidden">
+      <div class="inventory-popup-box">
+        <div id="inventory-popup-icon" class="inventory-popup-icon">📄</div>
+
+        <div id="inventory-popup-title" class="inventory-popup-title">
+          Judul Bukti
+        </div>
+
+        <div id="inventory-popup-desc" class="inventory-popup-desc">
+          Deskripsi bukti...
+        </div>
+
+        <button id="inventory-popup-close" class="inventory-popup-close">
+          Tutup
+        </button>
+      </div>
+    </div>
+
+    <div id="inventory-full-popup" class="inventory-full-popup hidden">
+      <div class="inventory-full-box">
+        <div class="inventory-full-icon">🎒</div>
+
+        <div class="inventory-full-title">Inventory Penuh</div>
+
+        <div class="inventory-full-desc">
+          Buang salah satu bukti terlebih dahulu sebelum mengambil bukti baru.
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
